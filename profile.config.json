@@ -6,70 +6,105 @@
     "headline": "Full-Stack Web Developer",
     "affiliation": "PPG Institute of Technology",
     "location": "Coimbatore, Tamil Nadu, India",
-    "status": "Building full-stack web apps",
+    "status": "Building full-stack & 3D web apps",
     "about": [
-      "Computer Science Engineering student at PPG Institute of Technology, building full-stack web applications with the MERN stack.",
-      "Focused on problem-solving, responsive UX design, and building real-world solutions in web development and healthcare tech."
+      "Computer Science Engineering student at PPG Institute of Technology, building full-stack web applications with the MERN stack, TypeScript, and Java.",
+      "Focused on responsive UX, interactive 3D web experiences, problem-solving, and practical software for healthcare and student developer communities."
     ]
   },
   "research": {
-    "primary": "Web Development",
+    "primary": "Full-Stack Web Dev",
     "direction": "Skilled Software Engineer",
-    "themes": "Frontend / UX / Performance",
-    "narrative": "I focus on converting concepts into functional, user-friendly applications while continuously improving problem-solving skills through practice, freelancing, and impactful project builds."
+    "themes": "React / TypeScript / 3D UI / Java",
+    "narrative": "I turn product ideas into responsive, user-friendly applications while sharpening core problem-solving through Java DSA practice, campus community builds, freelance work, and shipping real-world web projects."
   },
   "focus": [
     {
       "name": "Full-Stack Web Dev",
-      "description": "Building complete web applications using the MERN stack and modern web tools."
+      "description": "Building responsive web applications with React, Vite, Tailwind CSS, Node.js, Express, MongoDB, and TypeScript."
     },
     {
-      "name": "Problem Solving",
-      "description": "Converting requirements into functional code through structured learning and practice."
+      "name": "Interactive 3D UI",
+      "description": "Crafting smooth motion and 3D web experiences using React Three Fiber, Three.js, GSAP, Lenis, and Framer Motion."
     },
     {
       "name": "Healthcare Tech",
-      "description": "Interested in building impactful software solutions for real-world healthcare challenges."
+      "description": "Developing practical healthcare software including offline-first PHC stock coordination and clinic web apps."
+    },
+    {
+      "name": "Problem Solving",
+      "description": "Strengthening backend and algorithmic foundations through daily Java practice and API engineering."
     }
   ],
   "projects": [
+    {
+      "name": "TechnoKreaticon",
+      "url": "https://github.com/crazypravee124567-source/TechnoKreaticon-Events",
+      "homepage": "https://techno-kreaticon-events.vercel.app",
+      "focus": "3D Event Platform",
+      "summary": "CyberZen's TechnoKreaticon 5.0 hackathon site at PPGIT built with React 19, Vite, Tailwind v4, React Three Fiber, GSAP, and Lenis.",
+      "heroLabel": "React Three Fiber · GSAP"
+    },
+    {
+      "name": "AWS SBG Website",
+      "url": "https://github.com/crazypravee124567-source/aws-sbg-website",
+      "homepage": "https://aws-sbg-website-nu.vercel.app",
+      "focus": "Community Platform",
+      "summary": "Responsive React and Vite website for the AWS Student Builder Group at PPG Institute of Technology.",
+      "heroLabel": "React · Vite"
+    },
+    {
+      "name": "CareFirst Clinic",
+      "url": "https://github.com/crazypravee124567-source/carefirst-clinic-app",
+      "homepage": "https://carefirst-clinic-app.vercel.app",
+      "focus": "Healthcare Tech",
+      "summary": "Clinic web application built with TypeScript and paired with a separate Java backend service.",
+      "heroLabel": "TypeScript · Java"
+    },
     {
       "name": "Paalam System",
       "url": "https://github.com/Build-with-AI-Code-for-Communities/health-team-284-the-conquerors",
       "homepage": "",
       "focus": "Healthcare Tech",
       "summary": "Offline-first stock coordination system connecting rural PHC clusters and bridging medicine inventory gaps.",
-      "heroLabel": "PHC Medicine System"
+      "heroLabel": "Offline-first PHC"
     },
     {
-      "name": "Portfolio Site",
-      "url": "https://github.com/crazypravee124567-source/praveen-portfolio2",
-      "homepage": "https://praveen-portfolio2-o75d.vercel.app/",
-      "focus": "Personal Portfolio",
-      "summary": "Interactive portfolio showcasing full-stack web development projects, freelance work, and coding journey.",
-      "heroLabel": "Live portfolio"
+      "name": "Spice Food App",
+      "url": "https://github.com/crazypravee124567-source/spice-food-app",
+      "homepage": "https://spice-food-app-seven.vercel.app",
+      "focus": "Food Ordering UI",
+      "summary": "Spice Route Biryani ordering app built with React, Vite, React Router, Tailwind CSS, and Framer Motion.",
+      "heroLabel": "React · Framer Motion"
     },
     {
-      "name": "Food Delivery App",
-      "url": "https://github.com/crazypravee124567-source",
-      "homepage": "",
-      "focus": "Food Delivery Platform",
-      "summary": "Full-stack food delivery platform built with MERN stack featuring user authentication and restaurant browsing.",
-      "heroLabel": "MERN platform"
+      "name": "Vertrix Solutions",
+      "url": "https://github.com/crazypravee124567-source/VERTRIX-SOLUTIONS-",
+      "homepage": "https://vertrix-solutions.vercel.app",
+      "focus": "Business Web App",
+      "summary": "Responsive business website built with React, Vite, Tailwind CSS, and EmailJS contact integration.",
+      "heroLabel": "React · Tailwind"
     }
   ],
   "techStack": [
     "JavaScript",
+    "TypeScript",
     "React",
+    "Vite",
+    "Tailwind CSS",
+    "Three.js",
     "Node.js",
     "Express",
     "MongoDB",
-    "Vite",
+    "Java",
     "Python",
     "HTML5",
     "CSS3",
+    "Framer Motion",
+    "GSAP",
     "Git",
-    "Vercel"
+    "Vercel",
+    "AWS"
   ],
   "links": [
     {
@@ -101,5 +136,5 @@
   "appearance": {
     "palette": "ocean"
   },
-  "footer": "Building clean, thoughtful web applications and learning by shipping real projects."
+  "footer": "Building clean, interactive web applications and learning by shipping real projects."
 }
