@@ -294,7 +294,7 @@ function createDesktopSvg(config, c, asciiLines, repoCount) {
 
 <!-- LEFT BENTO: STATIC PORTRAIT CARD (NO ANIMATION OVER PORTRAIT) -->
 <rect x="${portraitCard.x}" y="${portraitCard.y}" width="${portraitCard.w}" height="${portraitCard.h}" rx="${portraitCard.r}" fill="${c.card}" stroke="${c.border}" stroke-width="1.2"/>
-<text x="${portraitCard.x + 22}" y="${portraitCard.y + 27}" class="eyebrow" fill="${c.textMuted}">PORTRAIT // @${escapeXml(config.profile.username.slice(0, 14))}</text>
+<text x="${portraitCard.x + 22}" y="${portraitCard.y + 27}" class="eyebrow" fill="${c.textMuted}">PORTRAIT // ${escapeXml(config.profile.name.split(" ")[0])}</text>
 <circle cx="${portraitCard.x + portraitCard.w - 24}" cy="${portraitCard.y + 22}" r="4" fill="${c.accent}"/>
 <rect x="${portraitClip.x}" y="${portraitClip.y}" width="${portraitClip.w}" height="${portraitClip.h}" rx="${portraitClip.r}" fill="${c.portraitBg}" stroke="${c.border}" stroke-width="1"/>
 <g clip-path="url(#portrait-clip)">
@@ -328,11 +328,19 @@ ${asciiTspans}
 </g>
 
 <text x="${topCard.x + 28}" y="${topCard.y + 88}" class="name" fill="${c.text}">${escapeXml(config.profile.name)}</text>
-<text x="${topCard.x + 28}" y="${topCard.y + 116}" class="headline" fill="${c.accent}">${escapeXml(config.profile.headline)}<tspan fill="${c.textMuted}">  ·  @${escapeXml(config.profile.username)}</tspan></text>
+<text x="${topCard.x + 28}" y="${topCard.y + 116}" class="headline" fill="${c.accent}">${escapeXml(config.profile.headline)}<tspan fill="${c.textMuted}">&#160;&#160;·&#160;&#160;@${escapeXml(config.profile.username)}</tspan></text>
 
 <!-- Location & Affiliation chips -->
 <line x1="${topCard.x + 28}" y1="${topCard.y + 134}" x2="${topCard.x + topCard.w - 28}" y2="${topCard.y + 134}" stroke="${c.border}" stroke-width="1"/>
-<text x="${topCard.x + 28}" y="${topCard.y + 157}" class="meta" fill="${c.textMuted}">🎓  <tspan fill="${c.text}">${escapeXml(config.profile.affiliation)}</tspan>     📍  <tspan fill="${c.text}">${escapeXml(shortLocation(config.profile.location))}</tspan></text>
+<g transform="translate(${topCard.x + 28}, ${topCard.y + 145})">
+  <path d="M8 2L1 5.5L8 9L15 5.5L8 2Z M4 7.5V11C4 12.1 5.8 13 8 13C10.2 13 12 12.1 12 11V7.5" fill="none" stroke="${c.accent}" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="${topCard.x + 50}" y="${topCard.y + 157}" class="meta" fill="${c.text}">${escapeXml(config.profile.affiliation)}</text>
+<g transform="translate(${topCard.x + 258}, ${topCard.y + 145})">
+  <path d="M8 1.5C5.2 1.5 3 3.7 3 6.5C3 10.2 8 14.5 8 14.5C8 14.5 13 10.2 13 6.5C13 3.7 10.8 1.5 8 1.5Z" fill="none" stroke="${c.accent2}" stroke-width="1.4" stroke-linejoin="round"/>
+  <circle cx="8" cy="6.5" r="1.7" fill="${c.accent2}"/>
+</g>
+<text x="${topCard.x + 279}" y="${topCard.y + 157}" class="meta" fill="${c.text}">${escapeXml(shortLocation(config.profile.location))}</text>
 
 <!-- RIGHT MIDDLE BENTO: 3 METRIC TILES -->
 ${metricCards}
@@ -350,7 +358,7 @@ function createMobileSvg(config, c, asciiLines, repoCount) {
   const H = 980;
   const topCard = { x: 24, y: 24, w: 672, h: 196, r: 20 };
   const portraitCard = { x: 24, y: 238, w: 672, h: 356, r: 20 };
-  const portraitClip = { x: 48, y: 280, w: 624, h: 294, r: 12 };
+  const portraitClip = { x: 184, y: 280, w: 352, h: 294, r: 12 };
   const asciiFontSize = 5.4;
   const asciiLineHeight = 5.15;
   const asciiBlockHeight = (asciiLines.length - 1) * asciiLineHeight;
@@ -457,11 +465,20 @@ function createMobileSvg(config, c, asciiLines, repoCount) {
 <text x="${topCard.x + 26}" y="${topCard.y + 92}" class="name" fill="${c.text}">${escapeXml(config.profile.name)}</text>
 <text x="${topCard.x + 26}" y="${topCard.y + 124}" class="headline" fill="${c.accent}">${escapeXml(config.profile.headline)}</text>
 <line x1="${topCard.x + 26}" y1="${topCard.y + 144}" x2="${topCard.x + topCard.w - 26}" y2="${topCard.y + 144}" stroke="${c.border}" stroke-width="1"/>
-<text x="${topCard.x + 26}" y="${topCard.y + 170}" class="meta" fill="${c.textMuted}">🎓 <tspan fill="${c.text}">${escapeXml(config.profile.affiliation)}</tspan>   ·   📍 <tspan fill="${c.text}">${escapeXml(shortLocation(config.profile.location))}</tspan></text>
+<g transform="translate(${topCard.x + 26}, ${topCard.y + 158})">
+  <path d="M8 2L1 5.5L8 9L15 5.5L8 2Z M4 7.5V11C4 12.1 5.8 13 8 13C10.2 13 12 12.1 12 11V7.5" fill="none" stroke="${c.accent}" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="${topCard.x + 48}" y="${topCard.y + 170}" class="meta" fill="${c.text}">${escapeXml(config.profile.affiliation)}</text>
+<g transform="translate(${topCard.x + 256}, ${topCard.y + 158})">
+  <path d="M8 1.5C5.2 1.5 3 3.7 3 6.5C3 10.2 8 14.5 8 14.5C8 14.5 13 10.2 13 6.5C13 3.7 10.8 1.5 8 1.5Z" fill="none" stroke="${c.accent2}" stroke-width="1.4" stroke-linejoin="round"/>
+  <circle cx="8" cy="6.5" r="1.7" fill="${c.accent2}"/>
+</g>
+<text x="${topCard.x + 277}" y="${topCard.y + 170}" class="meta" fill="${c.text}">${escapeXml(shortLocation(config.profile.location))}</text>
 
 <!-- STATIC PORTRAIT CARD (NO ANIMATION OVER PORTRAIT) -->
 <rect x="${portraitCard.x}" y="${portraitCard.y}" width="${portraitCard.w}" height="${portraitCard.h}" rx="${portraitCard.r}" fill="${c.card}" stroke="${c.border}" stroke-width="1.2"/>
-<text x="${portraitCard.x + 26}" y="${portraitCard.y + 27}" class="eyebrow" fill="${c.textMuted}">PORTRAIT // @${escapeXml(config.profile.username)}</text>
+<text x="${portraitCard.x + 26}" y="${portraitCard.y + 27}" class="eyebrow" fill="${c.textMuted}">PORTRAIT // ${escapeXml(config.profile.name.split(" ")[0])}</text>
+<circle cx="${portraitCard.x + portraitCard.w - 26}" cy="${portraitCard.y + 22}" r="4" fill="${c.accent}"/>
 <rect x="${portraitClip.x}" y="${portraitClip.y}" width="${portraitClip.w}" height="${portraitClip.h}" rx="${portraitClip.r}" fill="${c.portraitBg}" stroke="${c.border}" stroke-width="1"/>
 <g clip-path="url(#portrait-clip)">
   <text class="ascii-static">

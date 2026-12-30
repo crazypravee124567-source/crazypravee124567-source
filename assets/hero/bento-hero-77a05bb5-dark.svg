@@ -56,7 +56,7 @@
 
 <!-- LEFT BENTO: STATIC PORTRAIT CARD (NO ANIMATION OVER PORTRAIT) -->
 <rect x="20" y="20" width="404" height="446" rx="20" fill="#0A1924" stroke="#1E3A4C" stroke-width="1.2"/>
-<text x="42" y="47" class="eyebrow" fill="#8BA7B3">PORTRAIT // @crazypravee124</text>
+<text x="42" y="47" class="eyebrow" fill="#8BA7B3">PORTRAIT // PRAVEEN</text>
 <circle cx="400" cy="42" r="4" fill="#2DD4BF"/>
 <rect x="34" y="60" width="376" height="392" rx="12" fill="#061119" stroke="#1E3A4C" stroke-width="1"/>
 <g clip-path="url(#portrait-clip)">
@@ -153,11 +153,19 @@
 </g>
 
 <text x="470" y="108" class="name" fill="#F0FDFA">PRAVEEN KUMAR G</text>
-<text x="470" y="136" class="headline" fill="#2DD4BF">Full-Stack Web Developer<tspan fill="#8BA7B3">  ·  @crazypravee124567-source</tspan></text>
+<text x="470" y="136" class="headline" fill="#2DD4BF">Full-Stack Web Developer<tspan fill="#8BA7B3">&#160;&#160;·&#160;&#160;@crazypravee124567-source</tspan></text>
 
 <!-- Location & Affiliation chips -->
 <line x1="470" y1="154" x2="1132" y2="154" stroke="#1E3A4C" stroke-width="1"/>
-<text x="470" y="177" class="meta" fill="#8BA7B3">🎓  <tspan fill="#F0FDFA">PPG Institute of Technology</tspan>     📍  <tspan fill="#F0FDFA">Coimbatore, India</tspan></text>
+<g transform="translate(470, 165)">
+  <path d="M8 2L1 5.5L8 9L15 5.5L8 2Z M4 7.5V11C4 12.1 5.8 13 8 13C10.2 13 12 12.1 12 11V7.5" fill="none" stroke="#2DD4BF" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="492" y="177" class="meta" fill="#F0FDFA">PPG Institute of Technology</text>
+<g transform="translate(700, 165)">
+  <path d="M8 1.5C5.2 1.5 3 3.7 3 6.5C3 10.2 8 14.5 8 14.5C8 14.5 13 10.2 13 6.5C13 3.7 10.8 1.5 8 1.5Z" fill="none" stroke="#38BDF8" stroke-width="1.4" stroke-linejoin="round"/>
+  <circle cx="8" cy="6.5" r="1.7" fill="#38BDF8"/>
+</g>
+<text x="721" y="177" class="meta" fill="#F0FDFA">Coimbatore, India</text>
 
 <!-- RIGHT MIDDLE BENTO: 3 METRIC TILES -->
 <g>

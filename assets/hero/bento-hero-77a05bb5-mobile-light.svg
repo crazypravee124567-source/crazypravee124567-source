@@ -18,7 +18,7 @@
     <circle cx="2" cy="2" r="0.9" fill="#CBD5E1" opacity="0.45"/>
   </pattern>
   <clipPath id="portrait-clip">
-    <rect x="48" y="280" width="624" height="294" rx="12"/>
+    <rect x="184" y="280" width="352" height="294" rx="12"/>
   </clipPath>
   <clipPath id="top-card-clip">
     <rect x="24" y="24" width="672" height="196" rx="20"/>
@@ -56,12 +56,21 @@
 <text x="50" y="116" class="name" fill="#0F172A">PRAVEEN KUMAR G</text>
 <text x="50" y="148" class="headline" fill="#0F766E">Full-Stack Web Developer</text>
 <line x1="50" y1="168" x2="670" y2="168" stroke="#CBD5E1" stroke-width="1"/>
-<text x="50" y="194" class="meta" fill="#475569">🎓 <tspan fill="#0F172A">PPG Institute of Technology</tspan>   ·   📍 <tspan fill="#0F172A">Coimbatore, India</tspan></text>
+<g transform="translate(50, 182)">
+  <path d="M8 2L1 5.5L8 9L15 5.5L8 2Z M4 7.5V11C4 12.1 5.8 13 8 13C10.2 13 12 12.1 12 11V7.5" fill="none" stroke="#0F766E" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="72" y="194" class="meta" fill="#0F172A">PPG Institute of Technology</text>
+<g transform="translate(280, 182)">
+  <path d="M8 1.5C5.2 1.5 3 3.7 3 6.5C3 10.2 8 14.5 8 14.5C8 14.5 13 10.2 13 6.5C13 3.7 10.8 1.5 8 1.5Z" fill="none" stroke="#0284C7" stroke-width="1.4" stroke-linejoin="round"/>
+  <circle cx="8" cy="6.5" r="1.7" fill="#0284C7"/>
+</g>
+<text x="301" y="194" class="meta" fill="#0F172A">Coimbatore, India</text>
 
 <!-- STATIC PORTRAIT CARD (NO ANIMATION OVER PORTRAIT) -->
 <rect x="24" y="238" width="672" height="356" rx="20" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
-<text x="50" y="265" class="eyebrow" fill="#475569">PORTRAIT // @crazypravee124567-source</text>
-<rect x="48" y="280" width="624" height="294" rx="12" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/>
+<text x="50" y="265" class="eyebrow" fill="#475569">PORTRAIT // PRAVEEN</text>
+<circle cx="670" cy="260" r="4" fill="#0F766E"/>
+<rect x="184" y="280" width="352" height="294" rx="12" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/>
 <g clip-path="url(#portrait-clip)">
   <text class="ascii-static">
 <tspan x="360" y="292.52" xml:space="preserve">@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@</tspan>
