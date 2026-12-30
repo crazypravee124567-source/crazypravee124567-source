@@ -2,11 +2,11 @@
 
 <p align="center">
   <picture>
-    <source media="(max-width: 760px) and (prefers-color-scheme: dark)" srcset="./assets/hero/bento-hero-77a05bb5-mobile-dark.svg">
-    <source media="(max-width: 760px)" srcset="./assets/hero/bento-hero-77a05bb5-mobile-light.svg">
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/hero/bento-hero-77a05bb5-dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="./assets/hero/bento-hero-77a05bb5-light.svg">
-    <img src="./assets/hero/bento-hero-77a05bb5-dark.svg" alt="PRAVEEN KUMAR G - Full-Stack Web Developer" width="100%">
+    <source media="(max-width: 760px) and (prefers-color-scheme: dark)" srcset="./assets/hero/bento-hero-368f963f-mobile-dark.svg">
+    <source media="(max-width: 760px)" srcset="./assets/hero/bento-hero-368f963f-mobile-light.svg">
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/hero/bento-hero-368f963f-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="./assets/hero/bento-hero-368f963f-light.svg">
+    <img src="./assets/hero/bento-hero-368f963f-dark.svg" alt="PRAVEEN KUMAR G - Full-Stack Web Developer" width="100%">
   </picture>
 </p>
 

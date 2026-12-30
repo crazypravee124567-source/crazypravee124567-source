@@ -1,9 +1,10 @@
 import { createHash } from "node:crypto";
 import { mkdir, readFile, readdir, unlink, writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
+import sharp from "sharp";
 import { escapeXml } from "./xml.mjs";
 
-const GENERATOR_VERSION = "bento-dashboard-v2";
+const GENERATOR_VERSION = "bento-dashboard-v3-photo";
 
 const palettes = {
   ocean: {
@@ -175,22 +176,55 @@ function shortLocation(location) {
   return location;
 }
 
-function createDesktopSvg(config, c, asciiLines, repoCount) {
+function extractEmbeddedPhoto(svgText) {
+  const match = svgText.match(/<image[^>]*href="(data:image\/(?:jpeg|png);base64,[^"]+)"/);
+  return match ? match[1] : null;
+}
+
+export async function loadPhotoDataUri(photoPath, heroDirectory) {
+  if (photoPath) {
+    const buffer = await sharp(resolve(photoPath))
+      .rotate()
+      .resize(752, 784, { fit: "cover", position: "top" })
+      .jpeg({ quality: 90, mozjpeg: true })
+      .toBuffer();
+    return `data:image/jpeg;base64,${buffer.toString("base64")}`;
+  }
+
+  const entries = await readdir(heroDirectory).catch(() => []);
+  for (const file of entries.filter((name) => name.endsWith("-dark.svg"))) {
+    const dataUri = extractEmbeddedPhoto(await readFile(resolve(heroDirectory, file), "utf8"));
+    if (dataUri) return dataUri;
+  }
+  return null;
+}
+
+function createDesktopSvg(config, c, asciiLines, repoCount, photoDataUri) {
   const W = 1180;
   const H = 486;
   const portraitCard = { x: 20, y: 20, w: 404, h: 446, r: 20 };
-  const portraitClip = { x: 34, y: 60, w: 376, h: 392, r: 12 };
-  const asciiCols = asciiLines[0]?.replace(/&[^;]+;/g, "x").length || 96;
-  const asciiFontSize = 6.1;
-  const asciiLineHeight = 5.95;
-  const asciiBlockHeight = (asciiLines.length - 1) * asciiLineHeight;
-  const asciiStartY = portraitClip.y + (portraitClip.h - asciiBlockHeight) / 2 + 2;
-  const asciiX = portraitClip.x + portraitClip.w / 2;
-  const asciiTspans = renderStaticAsciiTspans(asciiLines, {
-    x: asciiX,
-    y: asciiStartY,
-    lineHeight: asciiLineHeight
-  });
+  const portraitClip = { x: 34, y: 60, w: 376, h: 392, r: 14 };
+  const portraitContent = photoDataUri
+    ? `<rect x="${portraitClip.x}" y="${portraitClip.y}" width="${portraitClip.w}" height="${portraitClip.h}" rx="${portraitClip.r}" fill="#FFFFFF" stroke="${c.border}" stroke-width="1"/>
+<image href="${photoDataUri}" x="${portraitClip.x}" y="${portraitClip.y}" width="${portraitClip.w}" height="${portraitClip.h}" preserveAspectRatio="xMidYMin slice" clip-path="url(#portrait-clip)"/>
+<rect x="${portraitClip.x}" y="${portraitClip.y}" width="${portraitClip.w}" height="${portraitClip.h}" rx="${portraitClip.r}" fill="none" stroke="${c.border}" stroke-width="1"/>`
+    : (() => {
+        const asciiLineHeight = 5.95;
+        const asciiBlockHeight = (asciiLines.length - 1) * asciiLineHeight;
+        const asciiStartY = portraitClip.y + (portraitClip.h - asciiBlockHeight) / 2 + 2;
+        const asciiX = portraitClip.x + portraitClip.w / 2;
+        const asciiTspans = renderStaticAsciiTspans(asciiLines, {
+          x: asciiX,
+          y: asciiStartY,
+          lineHeight: asciiLineHeight
+        });
+        return `<rect x="${portraitClip.x}" y="${portraitClip.y}" width="${portraitClip.w}" height="${portraitClip.h}" rx="${portraitClip.r}" fill="${c.portraitBg}" stroke="${c.border}" stroke-width="1"/>
+<g clip-path="url(#portrait-clip)">
+  <text class="ascii-static">
+${asciiTspans}
+  </text>
+</g>`;
+      })();
 
   const rightX = 442;
   const rightW = 718;
@@ -272,7 +306,7 @@ function createDesktopSvg(config, c, asciiLines, repoCount) {
   <style>
     .sans { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, sans-serif; }
     .mono { font-family: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', Consolas, 'Courier New', monospace; }
-    .ascii-static { font-family: Consolas, 'Courier New', monospace; font-size: ${asciiFontSize}px; fill: ${c.portraitInk}; letter-spacing: -0.2px; text-anchor: middle; }
+    .ascii-static { font-family: Consolas, 'Courier New', monospace; font-size: 6.1px; fill: ${c.portraitInk}; letter-spacing: -0.2px; text-anchor: middle; }
     .eyebrow { font-family: Consolas, 'Courier New', monospace; font-size: 10.5px; font-weight: 700; letter-spacing: 1.6px; }
     .name { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, sans-serif; font-size: 38px; font-weight: 800; letter-spacing: -0.6px; }
     .headline { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, sans-serif; font-size: 17px; font-weight: 600; }
@@ -296,12 +330,7 @@ function createDesktopSvg(config, c, asciiLines, repoCount) {
 <rect x="${portraitCard.x}" y="${portraitCard.y}" width="${portraitCard.w}" height="${portraitCard.h}" rx="${portraitCard.r}" fill="${c.card}" stroke="${c.border}" stroke-width="1.2"/>
 <text x="${portraitCard.x + 22}" y="${portraitCard.y + 27}" class="eyebrow" fill="${c.textMuted}">PORTRAIT // ${escapeXml(config.profile.name.split(" ")[0])}</text>
 <circle cx="${portraitCard.x + portraitCard.w - 24}" cy="${portraitCard.y + 22}" r="4" fill="${c.accent}"/>
-<rect x="${portraitClip.x}" y="${portraitClip.y}" width="${portraitClip.w}" height="${portraitClip.h}" rx="${portraitClip.r}" fill="${c.portraitBg}" stroke="${c.border}" stroke-width="1"/>
-<g clip-path="url(#portrait-clip)">
-  <text class="ascii-static">
-${asciiTspans}
-  </text>
-</g>
+${portraitContent}
 
 <!-- RIGHT TOP BENTO: IDENTITY & LIVE STATUS (ANIMATED CHROME) -->
 <rect x="${topCard.x}" y="${topCard.y}" width="${topCard.w}" height="${topCard.h}" rx="${topCard.r}" fill="${c.card}" stroke="${c.border}" stroke-width="1.2"/>
@@ -328,7 +357,7 @@ ${asciiTspans}
 </g>
 
 <text x="${topCard.x + 28}" y="${topCard.y + 88}" class="name" fill="${c.text}">${escapeXml(config.profile.name)}</text>
-<text x="${topCard.x + 28}" y="${topCard.y + 116}" class="headline" fill="${c.accent}">${escapeXml(config.profile.headline)}<tspan fill="${c.textMuted}">&#160;&#160;·&#160;&#160;@${escapeXml(config.profile.username)}</tspan></text>
+<text x="${topCard.x + 28}" y="${topCard.y + 116}" class="headline" fill="${c.accent}">${escapeXml(config.profile.headline)}<tspan fill="${c.textMuted}" dx="10">·</tspan><tspan fill="${c.textMuted}" dx="10">@${escapeXml(config.profile.username)}</tspan></text>
 
 <!-- Location & Affiliation chips -->
 <line x1="${topCard.x + 28}" y1="${topCard.y + 134}" x2="${topCard.x + topCard.w - 28}" y2="${topCard.y + 134}" stroke="${c.border}" stroke-width="1"/>
@@ -353,22 +382,35 @@ ${buildPills}
 </svg>`;
 }
 
-function createMobileSvg(config, c, asciiLines, repoCount) {
+function createMobileSvg(config, c, asciiLines, repoCount, photoDataUri) {
   const W = 720;
   const H = 980;
   const topCard = { x: 24, y: 24, w: 672, h: 196, r: 20 };
   const portraitCard = { x: 24, y: 238, w: 672, h: 356, r: 20 };
-  const portraitClip = { x: 184, y: 280, w: 352, h: 294, r: 12 };
-  const asciiFontSize = 5.4;
-  const asciiLineHeight = 5.15;
-  const asciiBlockHeight = (asciiLines.length - 1) * asciiLineHeight;
-  const asciiStartY = portraitClip.y + (portraitClip.h - asciiBlockHeight) / 2 + 2;
-  const asciiX = portraitClip.x + portraitClip.w / 2;
-  const asciiTspans = renderStaticAsciiTspans(asciiLines, {
-    x: asciiX,
-    y: asciiStartY,
-    lineHeight: asciiLineHeight
-  });
+  const portraitClip = photoDataUri
+    ? { x: 206, y: 274, w: 308, h: 304, r: 16 }
+    : { x: 184, y: 280, w: 352, h: 294, r: 12 };
+  const portraitContent = photoDataUri
+    ? `<rect x="${portraitClip.x}" y="${portraitClip.y}" width="${portraitClip.w}" height="${portraitClip.h}" rx="${portraitClip.r}" fill="#FFFFFF" stroke="${c.border}" stroke-width="1"/>
+<image href="${photoDataUri}" x="${portraitClip.x}" y="${portraitClip.y}" width="${portraitClip.w}" height="${portraitClip.h}" preserveAspectRatio="xMidYMin slice" clip-path="url(#portrait-clip)"/>
+<rect x="${portraitClip.x}" y="${portraitClip.y}" width="${portraitClip.w}" height="${portraitClip.h}" rx="${portraitClip.r}" fill="none" stroke="${c.border}" stroke-width="1"/>`
+    : (() => {
+        const asciiLineHeight = 5.15;
+        const asciiBlockHeight = (asciiLines.length - 1) * asciiLineHeight;
+        const asciiStartY = portraitClip.y + (portraitClip.h - asciiBlockHeight) / 2 + 2;
+        const asciiX = portraitClip.x + portraitClip.w / 2;
+        const asciiTspans = renderStaticAsciiTspans(asciiLines, {
+          x: asciiX,
+          y: asciiStartY,
+          lineHeight: asciiLineHeight
+        });
+        return `<rect x="${portraitClip.x}" y="${portraitClip.y}" width="${portraitClip.w}" height="${portraitClip.h}" rx="${portraitClip.r}" fill="${c.portraitBg}" stroke="${c.border}" stroke-width="1"/>
+<g clip-path="url(#portrait-clip)">
+  <text class="ascii-static">
+${asciiTspans}
+  </text>
+</g>`;
+      })();
 
   const metricY = 612;
   const metricH = 98;
@@ -433,7 +475,7 @@ function createMobileSvg(config, c, asciiLines, repoCount) {
     <rect x="${topCard.x}" y="${topCard.y}" width="${topCard.w}" height="${topCard.h}" rx="${topCard.r}"/>
   </clipPath>
   <style>
-    .ascii-static { font-family: Consolas, 'Courier New', monospace; font-size: ${asciiFontSize}px; fill: ${c.portraitInk}; letter-spacing: -0.2px; text-anchor: middle; }
+    .ascii-static { font-family: Consolas, 'Courier New', monospace; font-size: 5.4px; fill: ${c.portraitInk}; letter-spacing: -0.2px; text-anchor: middle; }
     .eyebrow { font-family: Consolas, 'Courier New', monospace; font-size: 11px; font-weight: 700; letter-spacing: 1.5px; }
     .name { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, sans-serif; font-size: 36px; font-weight: 800; letter-spacing: -0.5px; }
     .headline { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, sans-serif; font-size: 18px; font-weight: 600; }
@@ -479,12 +521,7 @@ function createMobileSvg(config, c, asciiLines, repoCount) {
 <rect x="${portraitCard.x}" y="${portraitCard.y}" width="${portraitCard.w}" height="${portraitCard.h}" rx="${portraitCard.r}" fill="${c.card}" stroke="${c.border}" stroke-width="1.2"/>
 <text x="${portraitCard.x + 26}" y="${portraitCard.y + 27}" class="eyebrow" fill="${c.textMuted}">PORTRAIT // ${escapeXml(config.profile.name.split(" ")[0])}</text>
 <circle cx="${portraitCard.x + portraitCard.w - 26}" cy="${portraitCard.y + 22}" r="4" fill="${c.accent}"/>
-<rect x="${portraitClip.x}" y="${portraitClip.y}" width="${portraitClip.w}" height="${portraitClip.h}" rx="${portraitClip.r}" fill="${c.portraitBg}" stroke="${c.border}" stroke-width="1"/>
-<g clip-path="url(#portrait-clip)">
-  <text class="ascii-static">
-${asciiTspans}
-  </text>
-</g>
+${portraitContent}
 
 <!-- METRIC TILES -->
 ${metricCards}
@@ -506,14 +543,15 @@ async function cleanOldAssets(outputDirectory, currentFiles) {
   );
 }
 
-export async function generateBentoHeroAssets({ config, outputDirectory, repoCount = 60, asciiPortrait }) {
-  const portrait = asciiPortrait || (await loadExistingAsciiPortrait(outputDirectory));
+export async function generateBentoHeroAssets({ config, outputDirectory, repoCount = 60, asciiPortrait, photoPath }) {
+  const photoDataUri = await loadPhotoDataUri(photoPath, outputDirectory);
+  const portrait = photoDataUri ? { desktop: [], mobile: [] } : asciiPortrait || (await loadExistingAsciiPortrait(outputDirectory));
   const palette = palettes[config.appearance.palette] || palettes.ocean;
   const version = createHash("sha256")
     .update(GENERATOR_VERSION)
     .update(JSON.stringify(config))
     .update(String(repoCount))
-    .update(portrait.desktop.join("\n"))
+    .update(photoDataUri || portrait.desktop.join("\n"))
     .digest("hex")
     .slice(0, 8);
 
@@ -526,10 +564,10 @@ export async function generateBentoHeroAssets({ config, outputDirectory, repoCou
 
   await mkdir(outputDirectory, { recursive: true });
   await Promise.all([
-    writeFile(resolve(outputDirectory, assets.desktopDark), createDesktopSvg(config, palette.dark, portrait.desktop, repoCount)),
-    writeFile(resolve(outputDirectory, assets.desktopLight), createDesktopSvg(config, palette.light, portrait.desktop, repoCount)),
-    writeFile(resolve(outputDirectory, assets.mobileDark), createMobileSvg(config, palette.dark, portrait.mobile, repoCount)),
-    writeFile(resolve(outputDirectory, assets.mobileLight), createMobileSvg(config, palette.light, portrait.mobile, repoCount))
+    writeFile(resolve(outputDirectory, assets.desktopDark), createDesktopSvg(config, palette.dark, portrait.desktop, repoCount, photoDataUri)),
+    writeFile(resolve(outputDirectory, assets.desktopLight), createDesktopSvg(config, palette.light, portrait.desktop, repoCount, photoDataUri)),
+    writeFile(resolve(outputDirectory, assets.mobileDark), createMobileSvg(config, palette.dark, portrait.mobile, repoCount, photoDataUri)),
+    writeFile(resolve(outputDirectory, assets.mobileLight), createMobileSvg(config, palette.light, portrait.mobile, repoCount, photoDataUri))
   ]);
   await cleanOldAssets(outputDirectory, Object.values(assets));
 

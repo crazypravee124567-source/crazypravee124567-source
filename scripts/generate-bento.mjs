@@ -7,13 +7,15 @@ import { generateBentoReadme } from "./lib/bento-readme.mjs";
 
 const repoCountFlag = readFlag("--repos");
 const repoCount = repoCountFlag ? Number(repoCountFlag) : 60;
+const photoPath = readFlag("--photo");
 
 try {
   const config = await loadConfig(readFlag("--config"));
   const manifest = await generateBentoHeroAssets({
     config,
     outputDirectory: resolve(repositoryRoot, "assets/hero"),
-    repoCount: Number.isFinite(repoCount) && repoCount > 0 ? Math.floor(repoCount) : 60
+    repoCount: Number.isFinite(repoCount) && repoCount > 0 ? Math.floor(repoCount) : 60,
+    photoPath
   });
   await generateBentoReadme({
     config,

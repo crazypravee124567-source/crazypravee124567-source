@@ -1,10 +1,10 @@
 {
-  "generator": "bento-dashboard-v2",
-  "version": "77a05bb5",
+  "generator": "bento-dashboard-v3-photo",
+  "version": "368f963f",
   "assets": {
-    "desktopDark": "bento-hero-77a05bb5-dark.svg",
-    "desktopLight": "bento-hero-77a05bb5-light.svg",
-    "mobileDark": "bento-hero-77a05bb5-mobile-dark.svg",
-    "mobileLight": "bento-hero-77a05bb5-mobile-light.svg"
+    "desktopDark": "bento-hero-368f963f-dark.svg",
+    "desktopLight": "bento-hero-368f963f-light.svg",
+    "mobileDark": "bento-hero-368f963f-mobile-dark.svg",
+    "mobileLight": "bento-hero-368f963f-mobile-light.svg"
   }
 }
